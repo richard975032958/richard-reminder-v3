@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>RICHARD REMINDER</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#176B50">
+<style>
+:root{--g:#176B50;--bg:#F5F6F2;--card:#fff;--lime:#D8F06B;--tx:#10281f;--mut:#667a70;--bd:#e3e7de;--c2:#eef2e6;--bad:#d64545;--ok:#2e9e6b;--onl:#10281f}
+:root[data-theme=dark]{--g:#2a9873;--bg:#0e1612;--card:#18231d;--tx:#eaf3ee;--mut:#8fa69a;--bd:#263830;--c2:#203029}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 "Segoe UI",Roboto,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0}
+#app{height:100dvh;display:flex;flex-direction:column;max-width:640px;margin:auto;background:var(--bg)}
+.top{background:var(--g);color:#fff;display:flex;align-items:center;gap:10px;padding:max(env(safe-area-inset-top),12px) 16px 16px;border-radius:0 0 24px 24px}
+.logo{width:38px;height:38px;border-radius:11px;background:#fff2;display:grid;place-items:center;font-size:21px}
+.top h1{flex:1;margin:0;font-size:17px;letter-spacing:.6px;font-weight:800}
+.pill{background:var(--lime);color:#10281f;font-weight:700;border-radius:22px;padding:10px 16px;min-height:44px}
+main{flex:1;overflow:auto;padding:14px 14px 18px;overscroll-behavior:contain}
+nav{display:flex;align-items:flex-end;background:var(--card);border-top:1px solid var(--bd);padding:6px 4px max(env(safe-area-inset-bottom),10px)}
+nav button{flex:1;background:none;color:var(--mut);font-size:11.5px;min-height:52px;display:flex;flex-direction:column;align-items:center;gap:2px}nav button b{font-size:21px;font-weight:400}nav .on{color:var(--g);font-weight:700}
+nav .plus{flex:0 0 64px;height:56px;min-height:0;margin:-22px 6px 0;border-radius:20px;background:var(--g);color:#fff;font-size:34px;line-height:1;display:grid;place-items:center;box-shadow:0 6px 16px #0003}
+h2{margin:0 0 2px;font-size:25px}h3{margin:18px 2px 8px;font-size:16px}.mut{color:var(--mut);font-size:13.5px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.st{background:var(--card);border-radius:18px;padding:14px;border:1px solid var(--bd)}.st b{font-size:30px;display:block;line-height:1.1}.st span{color:var(--mut);font-size:13px}
+.st.a{background:var(--g);color:#fff;border:0}.st.a span{color:#ffffffc0}.st.l{background:var(--lime);color:#10281f;border:0}.st.l span{color:#10281fa0}
+.big{width:100%;background:var(--g);color:#fff;border-radius:16px;padding:15px;font-weight:700;font-size:16px}
+.it{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;margin-bottom:9px}
+.it .m{flex:1;min-width:0}.tt{font-weight:700;overflow-wrap:anywhere}.sub{color:var(--mut);font-size:13px;margin:1px 0 4px}
+.it.dn{opacity:.6}.it.dn .tt{text-decoration:line-through}
+.ck{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--g);background:none;color:#fff;font-weight:800}.dn .ck{background:var(--ok);border-color:var(--ok)}
+.x{background:none;font-size:19px;padding:8px;opacity:.7}
+.tag{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:12px;background:var(--c2);margin-right:5px;font-weight:600}
+.tag.pH{background:#fde3e3;color:#a52a2a}.tag.pM{background:#fdf0d5;color:#8a5a00}.tag.pL{background:#dff3e8;color:#1f6b46}.tag.bad{background:var(--bad);color:#fff}
+.tabs{display:flex;gap:7px;overflow-x:auto;margin:10px 0;scrollbar-width:none}.tabs button{white-space:nowrap;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:8px 15px;min-height:40px}.tabs .on{background:var(--g);color:#fff;border-color:var(--g)}
+input,select,textarea{width:100%;background:var(--card);border:1.5px solid var(--bd);border-radius:12px;padding:12px;min-height:48px}textarea{resize:none}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--g);border-color:var(--g)}
+label{display:block;font-weight:600;font-size:13.5px;margin:12px 0 5px}.r2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:8px}.row>*{flex:1}.btn{background:var(--g);color:#fff;border-radius:14px;padding:13px;font-weight:700;min-height:48px}.btn.g{background:var(--c2);color:var(--tx)}.btn.d{background:var(--bad)}
+.opt{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--bd)}.opt:last-child{border:0}
+.sw{width:50px;height:28px;flex:none;appearance:none;border-radius:20px;background:var(--bd);position:relative;min-height:0;padding:0;border:0}.sw:checked{background:var(--g)}.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.15s}.sw:checked::after{left:25px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal small{color:var(--mut)}
+.d{position:relative;padding:11px 0;border-radius:12px;background:var(--card)}.d.t{border:1.5px solid var(--g)}.d.s{background:var(--g);color:#fff}.d i{position:absolute;bottom:4px;left:50%;margin-left:-3px;width:6px;height:6px;border-radius:50%;background:var(--lime);outline:1px solid var(--g)}
+.ov{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;z-index:20}.ov.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:640px;max-height:94dvh;border-radius:26px 26px 0 0;display:flex;flex-direction:column}
+.sheet h3{margin:18px 18px 0;font-size:19px}.sc{overflow:auto;padding:0 18px 8px}.bar{display:flex;gap:10px;padding:12px 18px max(env(safe-area-inset-bottom),14px);border-top:1px solid var(--bd)}.bar button{flex:1}
+.seg{display:flex;gap:8px}.seg button{flex:1;background:var(--card);border:1.5px solid var(--bd);border-radius:12px;padding:12px;font-weight:600}.seg .on{background:var(--g);color:#fff;border-color:var(--g)}
+.mid{align-items:center;padding:16px}.box{background:var(--card);border-radius:22px;padding:20px;width:100%;max-width:400px;text-align:center}
+.empty{text-align:center;color:var(--mut);padding:26px 10px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));background:var(--onl);color:#fff;padding:11px 18px;border-radius:22px;z-index:50;font-size:14px;max-width:90%}
+</style></head><body><div id="app">
+<div class="top"><div class="logo">⏰</div><h1>RICHARD REMINDER</h1><button class="pill" data-a="add">＋ Add</button></div>
+<main id="pg"></main>
+<nav><button data-p="home"><b>⌂</b>Home</button><button data-p="rem"><b>☰</b>Reminders</button><button class="plus" data-a="add" aria-label="Add reminder">+</button><button data-p="cal"><b>▦</b>Calendar</button><button data-p="set"><b>⚙</b>Settings</button></nav></div>
+
+<div class="ov" id="fo"><div class="sheet"><h3 id="ft">New reminder</h3><div class="sc">
+<label>Title *</label><input id="f_t" maxlength="100" placeholder="e.g. Pay electricity bill">
+<label>Notes</label><textarea id="f_n" rows="2" placeholder="Optional details"></textarea>
+<div class="r2"><div><label>Date</label><input type="date" id="f_d"></div><div><label>Time</label><input type="time" id="f_h"></div></div>
+<label>Priority</label><div class="seg" id="f_p"><button data-v="High">High</button><button data-v="Medium">Medium</button><button data-v="Low">Low</button></div>
+<div class="r2"><div><label>Category</label><select id="f_c"></select></div><div><label>Repeat</label><select id="f_r"><option value="">Does not repeat</option><option value="day">Every day</option><option value="week">Every week</option><option value="month">Every month</option><option value="year">Every year</option><option value="custom">Custom…</option></select></div></div>
+<div id="f_cw" style="display:none"><label>Repeat every (days)</label><input type="number" id="f_e" min="1" max="365" value="2"></div></div>
+<div class="bar"><button class="btn g" id="f_x">Cancel</button><button class="btn" id="f_s">Save reminder</button></div></div></div>
+
+<div class="ov mid" id="ao"><div class="box"><div style="font-size:48px">🔔</div><h2 id="a_t"></h2><p class="mut" id="a_n"></p>
+<div class="r2"><button class="btn g" data-sn="5">Snooze 5 min</button><button class="btn g" data-sn="10">Snooze 10 min</button><button class="btn g" data-sn="15">Snooze 15 min</button><button class="btn g" data-sn="30">Snooze 30 min</button></div>
+<div class="r2"><button class="btn" id="ad">✓ Completed</button><button class="btn g" id="ac">Dismiss</button></div></div></div>
+
+<div class="ov mid" id="lk"><div class="box"><div style="font-size:40px">🔒</div><h3 id="lt" style="margin:6px 0"></h3><input id="lp" type="password" inputmode="numeric" maxlength="8" placeholder="PIN" style="text-align:center;font-size:22px"><p class="mut" id="le" style="color:var(--bad)"></p><div class="row"><button class="btn g" id="lc">Cancel</button><button class="btn" id="lo">OK</button></div></div></div>
+<input type="file" id="bi" accept=".json,.txt,application/json,text/plain" hidden>
+
+<script>
+const $=s=>document.querySelector(s),NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()),LN=NATIVE?Capacitor.Plugins.LocalNotifications:null;
+const DCATS=['General','Personal','Work','Health','Bills','Family'];
+let S;try{S=JSON.parse(localStorage.getItem('rr2'))}catch(e){}
+if(!S){let o;try{o=JSON.parse(localStorage.getItem('rr'))}catch(e){}o=o||{};S={items:(o.items||[]).map(r=>Object.assign({pri:'Medium'},r)),seq:o.seq||1,cats:DCATS.slice(),set:{dark:o.theme=='dark'?1:0,sound:1,vibe:1,pin:''}}}
+S.items.forEach(r=>{if(!S.cats.includes(r.cat))S.cats.push(r.cat)});
+const save=()=>localStorage.setItem('rr2',JSON.stringify(S)),find=id=>S.items.find(r=>r.id==id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const p2=n=>String(n).padStart(2,'0'),ymd=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`,iso=d=>ymd(d)+`T${p2(d.getHours())}:${p2(d.getMinutes())}`;
+const fD=d=>new Date(d).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'}),fT=d=>new Date(d).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+function nxt(d,r){d=new Date(d);const k=r.repeat;k=='day'?d.setDate(d.getDate()+1):k=='week'?d.setDate(d.getDate()+7):k=='month'?d.setMonth(d.getMonth()+1):k=='year'?d.setFullYear(d.getFullYear()+1):d.setDate(d.getDate()+(+r.every||1));return d}
+const RL=r=>({day:'Daily',week:'Weekly',month:'Monthly',year:'Yearly',custom:'Every '+r.every+' days'}[r.repeat]);
+function roll(r){let d=new Date(r.due),n=new Date();while(r.repeat&&d<=n)d=nxt(d,r);r.due=iso(d)}
+let page='home',tab='all',tab2='s',q='',fc='',fd='',cal=new Date(),csel=ymd(new Date()),editId=null,pri='Medium',ringId=null,lockMode='';
+/* ---- Android notifications ---- */
+const ids=r=>{const a=[];for(let k=0;k<30;k++)a.push({id:r.id*100+k});a.push({id:r.id*100+99});return a};
+const chan=()=>'r'+S.set.sound+S.set.vibe;
+const mk=(r,id,at,ev,t)=>({id,title:t||'⏰ '+r.title,body:(r.note?r.note+' · ':'')+r.pri+' priority · '+r.cat,channelId:chan(),actionTypeId:'REM',extra:{rid:r.id},schedule:Object.assign({at,allowWhileIdle:true},ev||{})});
+async function cancelN(r){if(LN)try{await LN.cancel({notifications:ids(r)})}catch(e){}}
+async function sched(r){if(!LN)return;await cancelN(r);if(r.done)return;const now=new Date(),L=[];let d=new Date(r.due);
+ if(r.snooze>Date.now())L.push(mk(r,r.id*100+99,new Date(r.snooze),0,'⏰ '+r.title+' (snoozed)'));
+ if(!r.repeat){if(d>now)L.push(mk(r,r.id*100,d))}
+ else if(r.repeat=='custom'){while(d<=now)d=nxt(d,r);for(let k=0;k<30;k++){L.push(mk(r,r.id*100+k,new Date(d)));d=nxt(d,r)}}
+ else{while(d<=now)d=nxt(d,r);L.push(mk(r,r.id*100,d,{repeats:true,every:r.repeat}))}
+ if(L.length)try{await LN.schedule({notifications:L})}catch(e){toast('Could not schedule: '+e.message)}}
+async function schedAll(){if(!LN)return;try{const p=await LN.getPending();if(p.notifications.length)await LN.cancel({notifications:p.notifications})}catch(e){}for(const r of S.items)await sched(r)}
+async function snooze(r,m){r.fired=0;r.snooze=Date.now()+m*6e4;save();closeAlert();await sched(r);draw();toast(`Snoozed for ${m} minutes`)}
+async function finish(r){if(r.repeat){r.due=iso(nxt(new Date(r.due),r));roll(r);r.snooze=0;r.fired=0}else{r.done=1;r.snooze=0}save();await sched(r);draw();toast('Marked as completed')}
+/* ---- in-app alert + fallback scheduler (when not on Android) ---- */
+function beep(){if(S.set.sound)try{const a=new AudioContext();[0,.35,.7].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.25;o.connect(g);g.connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+.2)})}catch(e){}if(S.set.vibe&&navigator.vibrate)navigator.vibrate([300,150,300,150,300])}
+function ring(r,sys){ringId=r.id;$('#a_t').textContent=r.title;$('#a_n').textContent=r.note||r.cat;$('#ao').classList.add('on');beep();if(sys&&window.Notification&&Notification.permission=='granted')new Notification('⏰ '+r.title,{body:r.note||r.cat})}
+function closeAlert(){$('#ao').classList.remove('on');ringId=null}
+function tick(){if(LN)return;const n=Date.now();let ch=0;for(const r of S.items){if(r.done)continue;const t=r.snooze||new Date(r.due).getTime();if(t<=n&&!r.fired){ring(r,true);ch=1;if(r.snooze)r.snooze=0;else if(r.repeat)roll(r);else r.fired=1}}if(ch){save();draw()}}
+/* ---- helpers ---- */
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2600)}
+const eod=()=>{const d=new Date();d.setHours(23,59,59,999);return d};
+const isOd=r=>!r.done&&new Date(r.due)<=new Date();
+function item(r){return`<div class="it ${r.done?'dn':''}" data-e="${r.id}"><button class="ck" data-k="${r.id}" aria-label="Complete">${r.done?'✓':''}</button><div class="m"><div class="tt">${esc(r.title)}</div><div class="sub">${fD(r.due)} · ${fT(r.due)}${r.repeat?' · 🔁 '+RL(r):''}</div><span class="tag p${r.pri[0]}">${r.pri}</span><span class="tag">${esc(r.cat)}</span>${isOd(r)?'<span class="tag bad">Overdue</span>':''}</div><button class="x" data-x="${r.id}" aria-label="Delete">🗑</button></div>`}
+const list=a=>a.length?a.sort((x,y)=>x.due<y.due?-1:1).map(item).join(''):'<div class="empty">Nothing here yet.<br>Tap <b>＋ Add</b> to create a reminder.</div>';
+/* ---- pages ---- */
+function home(){const h=new Date().getHours(),A=S.items.filter(r=>!r.done),T=A.filter(r=>new Date(r.due)<=eod());
+ return`<h2>Good ${h<12?'Morning':h<17?'Afternoon':'Evening'} 👋</h2><div class="mut">${new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div>
+ <div class="stats"><div class="st a"><b>${S.items.length}</b><span>Total reminders</span></div><div class="st l"><b>${A.length}</b><span>Pending</span></div><div class="st"><b>${S.items.length-A.length}</b><span>Completed</span></div><div class="st"><b>${A.filter(r=>new Date(r.due)>new Date()).length}</b><span>Upcoming</span></div></div>
+ <button class="big" data-a="add">＋ Add new reminder</button><h3>Today's reminders</h3>${list(T)}`}
+function rem(){return`<input id="q" placeholder="🔍 Search reminders" value="${esc(q)}"><div class="r2"><select id="fc"><option value="">All categories</option>${S.cats.map(c=>`<option ${c==fc?'selected':''}>${esc(c)}</option>`).join('')}</select><input type="date" id="fd" value="${fd}"></div>
+ <div class="tabs">${[['all','All'],['today','Today'],['up','Upcoming'],['pend','Pending'],['done','Completed'],['cats','Categories']].map(t=>`<button data-t="${t[0]}" class="${tab==t[0]?'on':''}">${t[1]}</button>`).join('')}</div><div id="lst">${lst()}</div>`}
+function lst(){if(tab=='cats')return`<div class="card">${S.cats.map(c=>`<div class="opt"><span>${esc(c)} <span class="mut">(${S.items.filter(r=>r.cat==c).length})</span></span>${c=='General'?'':`<button class="x" data-dc="${esc(c)}">🗑</button>`}</div>`).join('')}</div><div class="row"><input id="nc" placeholder="New category name" maxlength="24"><button class="btn" style="flex:0 0 90px" data-a="addcat">Add</button></div>`;
+ const t=q.toLowerCase();return list(S.items.filter(r=>(tab=='all'||(tab=='today'&&!r.done&&new Date(r.due)<=eod())||(tab=='up'&&!r.done&&new Date(r.due)>eod())||(tab=='pend'&&!r.done)||(tab=='done'&&r.done))&&(!fc||r.cat==fc)&&(!fd||r.due.startsWith(fd))&&(r.title+' '+(r.note||'')).toLowerCase().includes(t)))}
+function calp(){const y=cal.getFullYear(),m=cal.getMonth(),f=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate(),td=ymd(new Date()),A=S.items.filter(r=>!r.done);let g=['S','M','T','W','T','F','S'].map(x=>`<small>${x}</small>`).join('')+'<span></span>'.repeat(f);
+ for(let i=1;i<=dim;i++){const k=`${y}-${p2(m+1)}-${p2(i)}`;g+=`<div class="d ${k==td?'t':''} ${k==csel?'s':''}" data-d="${k}">${i}${A.some(r=>r.due.startsWith(k))?'<i></i>':''}</div>`}
+ return`<div class="row" style="align-items:center;margin-bottom:10px"><button class="btn g" style="flex:0 0 52px" data-a="pm">‹</button><b style="text-align:center">${cal.toLocaleString(undefined,{month:'long',year:'numeric'})}</b><button class="btn g" style="flex:0 0 52px" data-a="nm">›</button></div><div class="cal">${g}</div><h3>${fD(csel+'T00:00')}</h3>${list(S.items.filter(r=>r.due.startsWith(csel)))}`}
+const sw=(k,t)=>`<div class="opt"><span>${t}</span><input type="checkbox" class="sw" data-s="${k}" ${S.set[k]?'checked':''}></div>`;
+function setp(){return`<div class="tabs"><button data-t2="s" class="${tab2=='s'?'on':''}">Settings</button><button data-t2="b" class="${tab2=='b'?'on':''}">Backup &amp; Restore</button></div>`+(tab2=='s'?
+ `<div class="card">${sw('dark','Dark mode')}${sw('sound','Notification sound')}${sw('vibe','Vibration')}<div class="opt"><span>App lock (PIN)</span><button class="btn ${S.set.pin?'d':''}" data-a="pin" style="padding:8px 14px;min-height:40px">${S.set.pin?'Remove PIN':'Set PIN'}</button></div></div>
+ <div class="card"><b>Notifications</b><p class="mut">If reminders arrive late, allow exact alarms and set battery to Unrestricted for this app in Android settings.</p><div class="row"><button class="btn g" data-a="exact">Allow exact alarms</button><button class="btn" data-a="test">Test in 10 sec</button></div></div>`:
+ `<div class="card"><b>Backup</b><p class="mut">Saves all reminders as a JSON file you can keep or send to yourself.</p><div class="row"><button class="btn" data-a="bk">Backup reminders</button><button class="btn g" data-a="csv">Export CSV</button></div></div>
+ <div class="card"><b>Restore</b><p class="mut">Pick a backup file, or paste backup text below.</p><button class="btn g" style="width:100%" data-a="rf">Choose backup file</button><textarea id="rt" rows="3" placeholder="Paste backup text here" style="margin-top:8px"></textarea><button class="btn" style="width:100%;margin-top:8px" data-a="rp">Restore from text</button></div>
+ <div class="card"><b>Delete everything</b><p class="mut">Removes all reminders from this phone.</p><button class="btn d" style="width:100%" data-a="wipe">Delete all data</button></div>`)}
+function draw(){if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;
+ document.documentElement.dataset.theme=S.set.dark?'dark':'light';$('#pg').innerHTML={home,rem,cal:calp,set:setp}[page]();
+ document.querySelectorAll('nav [data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p==page))}
+const go=p=>{page=p;draw();$('#pg').scrollTop=0};
+/* ---- form ---- */
+const setPri=p=>{pri=p;document.querySelectorAll('#f_p button').forEach(b=>b.classList.toggle('on',b.dataset.v==p))};
+function openForm(id){editId=id;const r=id?find(id):null,d=new Date(Date.now()+36e5);d.setMinutes(0,0,0);$('#ft').textContent=r?'Edit reminder':'New reminder';
+ $('#f_c').innerHTML=S.cats.map(c=>`<option>${esc(c)}</option>`).join('');const due=r?r.due:iso(page=='cal'?new Date(csel+'T09:00'):d);
+ $('#f_t').value=r?r.title:'';$('#f_n').value=r?r.note||'':'';$('#f_d').value=due.slice(0,10);$('#f_h').value=due.slice(11,16);$('#f_r').value=r?r.repeat||'':'';$('#f_e').value=r?r.every||2:2;$('#f_c').value=r?r.cat:S.cats[0];setPri(r?r.pri:'Medium');$('#f_cw').style.display=$('#f_r').value=='custom'?'block':'none';$('#fo').classList.add('on')}
+async function saveForm(){const t=$('#f_t').value.trim(),d=$('#f_d').value,h=$('#f_h').value;if(!t)return toast('Please enter a title');if(!d||!h)return toast('Please choose date and time');
+ const r=editId?find(editId):{id:S.seq++};Object.assign(r,{title:t,note:$('#f_n').value.trim(),due:d+'T'+h,pri,cat:$('#f_c').value,repeat:$('#f_r').value,every:Math.max(1,+$('#f_e').value||1),done:0,fired:0,snooze:0});if(!editId){r.created=iso(new Date());S.items.push(r)}
+ save();$('#fo').classList.remove('on');draw();await sched(r);toast(editId?'Reminder updated':'Reminder saved')}
+/* ---- backup / lock ---- */
+const dump=()=>JSON.stringify({app:'RICHARD REMINDER',v:2,seq:S.seq,cats:S.cats,items:S.items},null,1);
+async function share(name,text,mime){if(NATIVE&&Capacitor.Plugins.Share)try{await Capacitor.Plugins.Share.share({title:name,text,dialogTitle:'Save '+name})}catch(e){}else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;a.click()}}
+const csvq=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+async function restore(txt){try{const o=JSON.parse(txt);if(o.app!='RICHARD REMINDER'||!Array.isArray(o.items))throw 0;if(!confirm(`Replace current reminders with ${o.items.length} from this backup?`))return;
+ S.items=o.items.map(r=>Object.assign({pri:'Medium',cat:'General'},r,{fired:0,snooze:0}));S.seq=Math.max(o.seq||1,...S.items.map(r=>r.id+1));S.cats=[...new Set([...DCATS,...(o.cats||[]),...S.items.map(r=>r.cat)])];S.items.forEach(r=>{if(!r.done&&r.repeat)roll(r)});save();await schedAll();draw();toast('Reminders restored')}catch(e){toast('This is not a valid backup')}}
+function lock(mode){lockMode=mode;$('#lt').textContent=mode=='set'?'Choose a PIN (4–8 digits)':mode=='clear'?'Enter PIN to remove it':'Enter PIN';$('#lp').value='';$('#le').textContent='';$('#lc').style.display=mode=='unlock'?'none':'';$('#lk').classList.add('on')}
+$('#lc').onclick=()=>$('#lk').classList.remove('on');
+$('#lo').onclick=()=>{const v=$('#lp').value;if(lockMode=='set'){if(!/^\d{4,8}$/.test(v))return $('#le').textContent='Use 4 to 8 digits';S.set.pin=v;save();$('#lk').classList.remove('on');draw();toast('PIN set')}
+ else if(v==S.set.pin){if(lockMode=='clear'){S.set.pin='';save();draw();toast('PIN removed')}$('#lk').classList.remove('on')}else $('#le').textContent='Wrong PIN'};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.set.pin)lock('unlock')});
+/* ---- events ---- */
+document.addEventListener('click',async e=>{const t=e.target,g=a=>t.closest('['+a+']')?.getAttribute(a);
+ if(g('data-k')){const r=find(g('data-k'));if(r.done){r.done=0;save();sched(r);draw()}else finish(r);return}
+ if(g('data-x')){if(confirm('Delete this reminder?')){const r=find(g('data-x'));cancelN(r);S.items=S.items.filter(x=>x!=r);save();draw();toast('Reminder deleted')}return}
+ if(g('data-dc')){const c=g('data-dc');S.items.forEach(r=>{if(r.cat==c)r.cat='General'});S.cats=S.cats.filter(x=>x!=c);save();draw();return}
+ if(g('data-sn')){snooze(find(ringId),+g('data-sn'));return}
+ if(g('data-e')){openForm(+g('data-e'));return}
+ if(g('data-p')){go(g('data-p'));return}if(g('data-t')){tab=g('data-t');draw();return}if(g('data-t2')){tab2=g('data-t2');draw();return}
+ if(g('data-d')){csel=g('data-d');draw();return}if(g('data-v')){setPri(g('data-v'));return}
+ const a=g('data-a');if(!a)return;
+ if(a=='add')openForm();else if(a=='pm'){cal.setMonth(cal.getMonth()-1);draw()}else if(a=='nm'){cal.setMonth(cal.getMonth()+1);draw()}
+ else if(a=='addcat'){const v=$('#nc').value.trim();if(v&&!S.cats.includes(v)){S.cats.push(v);save();draw()}}
+ else if(a=='pin')lock(S.set.pin?'clear':'set');
+ else if(a=='exact'){try{await LN.changeExactNotificationSetting()}catch(e){toast('Not needed on this device')}}
+ else if(a=='test'){const r={id:99999,title:'Test reminder',note:'RICHARD REMINDER is working',pri:'High',cat:'Test',repeat:''};if(LN){await LN.schedule({notifications:[mk(r,99999*100,new Date(Date.now()+1e4))]});toast('Close the app. Notification in 10 sec')}else{setTimeout(()=>ring(r),10000);toast('Alert in 10 sec')}}
+ else if(a=='bk')share('richard-reminder-backup-'+ymd(new Date())+'.json',dump(),'application/json');
+ else if(a=='csv')share('richard-reminders-'+ymd(new Date())+'.csv',['Title,Description,Date,Time,Priority,Category,Repeat,Completed,Created',...S.items.map(r=>[r.title,r.note,r.due.slice(0,10),r.due.slice(11),r.pri,r.cat,r.repeat?RL(r):'No',r.done?'Yes':'No',r.created||''].map(csvq).join(','))].join('\n'),'text/csv');
+ else if(a=='rf')$('#bi').click();else if(a=='rp')restore($('#rt').value);
+ else if(a=='wipe'){if(confirm('Delete ALL reminders permanently?')&&confirm('This cannot be undone. Delete everything?')){for(const r of S.items)await cancelN(r);S.items=[];save();draw();toast('All data deleted')}}});
+document.addEventListener('input',e=>{if(e.target.id=='q'){q=e.target.value;$('#lst').innerHTML=lst()}if(e.target.dataset.s){S.set[e.target.dataset.s]=e.target.checked?1:0;save();document.documentElement.dataset.theme=S.set.dark?'dark':'light';if(e.target.dataset.s!='dark')schedAll()}});
+document.addEventListener('change',e=>{if(e.target.id=='fc'){fc=e.target.value;$('#lst').innerHTML=lst()}if(e.target.id=='fd'){fd=e.target.value;$('#lst').innerHTML=lst()}if(e.target.id=='f_r')$('#f_cw').style.display=e.target.value=='custom'?'block':'none'});
+$('#f_x').onclick=()=>$('#fo').classList.remove('on');$('#f_s').onclick=saveForm;
+$('#ad').onclick=()=>{const r=find(ringId);closeAlert();if(r)finish(r)};$('#ac').onclick=closeAlert;
+$('#bi').onchange=async e=>{const f=e.target.files[0];if(f)restore(await f.text());e.target.value=''};
+/* ---- start ---- */
+(async()=>{if(LN){try{const p=await LN.requestPermissions();if(p.display!='granted')toast('Please allow notifications');
+ try{const x=await LN.checkExactNotificationSetting();if(x.exact_alarm!='granted')await LN.changeExactNotificationSetting()}catch(e){}
+ for(const s of[0,1])for(const v of[0,1])await LN.createChannel({id:'r'+s+v,name:'Reminders'+(s?'':' (silent)')+(v?'':' (no vibration)'),description:'RICHARD REMINDER alerts',importance:s?5:2,visibility:1,vibration:!!v});
+ await LN.registerActionTypes({types:[{id:'REM',actions:[{id:'snooze5',title:'Snooze 5 min'},{id:'snooze10',title:'Snooze 10 min'},{id:'done',title:'Completed'}]}]});
+ LN.addListener('localNotificationReceived',n=>{const r=find(n.extra?.rid);if(r)ring(r)});
+ LN.addListener('localNotificationActionPerformed',e=>{const r=find(e.notification.extra?.rid);if(!r)return;const a=e.actionId,m=/^snooze(\d+)$/.exec(a);m?snooze(r,+m[1]):a=='done'?finish(r):ring(r)})}catch(e){console.log(e)}
+ S.items.forEach(r=>{if(!r.done&&r.repeat)roll(r);if(r.snooze&&r.snooze<Date.now())r.snooze=0})}
+ else if(window.Notification&&Notification.permission=='default')Notification.requestPermission();
+ save();draw();if(S.set.pin)lock('unlock');if(LN)schedAll();setInterval(tick,10000);setInterval(draw,60000);tick()})();
+</script></body></html>
